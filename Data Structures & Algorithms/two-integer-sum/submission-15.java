@@ -1,0 +1,20 @@
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+
+        if (nums.length == 2) {
+            return new int[]{0,1};
+        }
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            if (seen.containsKey(target - nums[i])) {
+                return new int[]{seen.get(target - nums[i]), i};
+            }
+
+            seen.put(nums[i], i);
+        }
+
+        return new int[]{0};
+    }
+}
